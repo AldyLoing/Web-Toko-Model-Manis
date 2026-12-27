@@ -1,0 +1,23 @@
+import { TOKO } from "@/lib/toko";
+
+export default function CaraPesan() {
+  return (
+    <section className="band ord" id="pesan">
+      <div className="in">
+        <div>
+          <h2>Cara pesan</h2>
+          <ol>
+            <li><b>Pilih produk</b>Masukkan ke keranjang, tulis warna atau ukuran di catatan.</li>
+            <li><b>Kirim lewat WhatsApp</b>Daftar pesanan sudah tertulis, tinggal kirim.</li>
+            <li><b>Konfirmasi dan bayar</b>Kami cek stok dan ongkir, lalu pesanan dikirim atau diambil di toko.</li>
+          </ol>
+        </div>
+        <div className="r">
+          <div className="big">4,9</div>
+          <p>dari 5, menurut 297 penilaian pembeli di Tokopedia dan TikTok Shop. 97% merasa puas, dengan sekitar 12 ribu produk terjual.</p>
+          <a className="btn alt" href={TOKO.ulasan}>Baca ulasannya</a>
+        </div>
+      </div>
+    </section>
+  );
+}

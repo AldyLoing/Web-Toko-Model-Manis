@@ -1,78 +1,41 @@
-# Python
-*.py[cod]
-*$py.class
-*.so
-.Python
-__pycache__/
-*.pyc
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# Virtual Environment
-env/
-env3/
-venv/
-ENV/
-env.bak/
-venv.bak/
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
 
-# Django
-*.log
-local_settings.py
-db.sqlite3
-db.sqlite3-journal
-/media
-/staticfiles
+# testing
+/coverage
 
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
 .DS_Store
+*.pem
 
-# Environment variables
-.env
-.env.local
-.env.*.local
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
 
-# Distribution / packaging
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
+# env files (can opt-in for committing if needed)
+.env*
 
-# Testing
-.pytest_cache/
-.coverage
-htmlcov/
-.tox/
-.nox/
+# vercel
+.vercel
 
-# OS
-Thumbs.db
-.DS_Store
-desktop.ini
-
-# Cache
-*.cache
-.cache/
-pip-log.txt
-pip-delete-this-directory.txt
-
-# Backup files
-*.bak
-*.backup
-*_backup.py
-*_old_backup.py
+# typescript
+*.tsbuildinfo
+next-env.d.ts
