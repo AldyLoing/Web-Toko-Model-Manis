@@ -43,7 +43,7 @@ export default function Katalog() {
         </div>
         {hasil.length === 0 && <p>Belum ada yang cocok. Coba kata lain, atau tanyakan lewat WhatsApp.</p>}
         <p className="note">
-          Harga mulai dari, menurut toko Tokopedia kami per akhir Desember 2026. Harga dan stok akhir dikonfirmasi lewat WhatsApp. Produk lain ada di{" "}
+          Harga normal mulai dari, belum termasuk promo Tokopedia, per akhir Desember 2026. Harga dan stok akhir dikonfirmasi lewat WhatsApp. Produk lain ada di{" "}
           <a href={TOKO.tokopedia}>Tokopedia</a> dan <a href={TOKO.shopee}>Shopee</a>.
         </p>
       </div>
