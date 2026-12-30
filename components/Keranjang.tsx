@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { ubahCatatan, ubahJumlah, useKeranjang } from "@/lib/keranjang";
 import { rupiah } from "@/lib/produk";
+import { fotoVarian } from "@/lib/varian";
 import FotoProduk from "./FotoProduk";
 
 export default function Keranjang() {
@@ -25,7 +26,7 @@ export default function Keranjang() {
             {baris.length === 0 && <p>Keranjang masih kosong. Pilih dulu yang kamu suka di katalog.</p>}
             {baris.map(({ kunci, produk, varian, jumlah }) => (
               <div className="it" key={kunci}>
-                <FotoProduk produk={produk} sizes="68px" />
+                <FotoProduk produk={produk} sizes="68px" src={varian && fotoVarian(produk.id, varian.split(", ")[0])} />
                 <div>
                   <b>{produk.nama}</b>
                   {varian && <span className="var">{varian}</span>}

@@ -13,6 +13,7 @@ Buka http://localhost:3000. Untuk versi produksi: `npm run build`, lalu `npm sta
 - `lib/toko.ts`: nomor WhatsApp, alamat, jam buka, dan link media sosial.
 - `public/produk/`: foto produk. Logo ada di `public/img/`. Nama file sama dengan `id` produk. Produk etalase butuh foto kedua berakhiran `-b.jpg`.
 - `lib/galeri.ts`: galeri sanggul. Fotonya di `public/galeri/`: `[kode]-T.webp` transparan, `[kode]-G1.webp` foto gaya.
+- `lib/foto-varian.json`: foto tiap warna atau model, diambil dari Tokopedia. Setelah mengubahnya, jalankan `node alat/unduh-foto-varian.mjs`. Hasilnya di `public/varian/`.
 - `app/globals.css`: seluruh tampilan.
 - `components/`: satu file per bagian halaman.
 

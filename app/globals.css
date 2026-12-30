@@ -109,3 +109,8 @@ dialog::backdrop{background:#43142a88}
 .dtl fieldset{border:0;padding:0;margin:0 0 20px}.dtl legend{font-weight:600;padding:0;margin-bottom:10px}.dtl .chips button{min-height:44px;padding:8px 16px}
 .dtl .btn{width:100%}.dtl .ct{font-size:15px;color:var(--soft);margin:0 0 18px}.dtl .tk{display:inline-block;margin-top:12px;padding:8px 0}
 @media(max-width:700px){.dtl{margin:auto auto 0;width:100%;max-width:none;max-height:94dvh;border-radius:18px 18px 0 0}.dtl[open]{display:block;overflow:auto}.dtl .gb img{max-height:46dvh}.dtl .is{max-height:none;overflow:visible}}
+
+/* Pilihan varian dengan foto */
+.dtl .chips .vr{display:inline-flex;align-items:center;gap:10px;padding:4px 16px 4px 4px;border-radius:12px;text-align:left}
+.dtl .vr img{width:48px;height:48px;border-radius:9px;object-fit:cover;background:#fbe9ea}
+@media(max-width:700px){.dtl .gb{position:sticky;top:0;z-index:1}.dtl .gb img{max-height:36dvh}}

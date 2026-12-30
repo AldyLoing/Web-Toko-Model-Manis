@@ -7,6 +7,7 @@ import { semuaFoto } from "@/lib/galeri";
 import { kunciBarang } from "@/lib/keranjang";
 import { tutupDetail, useDetailAktif } from "@/lib/popup";
 import { cariProduk, rupiah } from "@/lib/produk";
+import { fotoVarian } from "@/lib/varian";
 import { useTambah } from "./TombolTambah";
 
 export default function DetailProduk() {
@@ -31,11 +32,16 @@ function Jendela({ id }: { id: string }) {
   }, []);
 
   const tutup = () => dialog.current?.close();
+  const pilih = (kelompok: number, nilai: string) => {
+    setTerpilih(pilihan.map((_, k) => (k === kelompok ? nilai : terpilih[k])));
+    const gambar = fotoVarian(id, nilai);
+    if (gambar) setTampil(gambar);
+  };
 
   return (
     <dialog className="dtl" ref={dialog} aria-labelledby="judul-detail" onClose={tutupDetail} onClick={(e) => e.target === dialog.current && tutup()}>
       <div className="gb">
-        <Image src={tampil} alt={produk.nama} width={900} height={900} sizes="(max-width: 700px) 100vw, 480px" loading="eager" />
+        <Image key={tampil} src={tampil} alt={produk.nama} width={900} height={900} sizes="(max-width: 700px) 100vw, 480px" loading="eager" />
         {foto.length > 1 && (
           <div className="pilih" role="group" aria-label="Foto lain">
             {foto.map((f, i) => (
@@ -65,9 +71,15 @@ function Jendela({ id }: { id: string }) {
           <fieldset key={label}>
             <legend>Pilih {label}</legend>
             <div className="chips">
-              {isi.map((v) => (
-                <button type="button" key={v} aria-pressed={v === terpilih[i]} onClick={() => setTerpilih(pilihan.map((_, k) => (k === i ? v : terpilih[k])))}>{v}</button>
-              ))}
+              {isi.map((v) => {
+                const gambar = fotoVarian(id, v);
+                return (
+                  <button type="button" key={v} className={gambar && "vr"} aria-pressed={v === terpilih[i]} onClick={() => pilih(i, v)}>
+                    {gambar && <Image src={gambar} alt="" width={96} height={96} sizes="48px" />}
+                    {v}
+                  </button>
+                );
+              })}
             </div>
           </fieldset>
         ))}
