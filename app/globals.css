@@ -19,18 +19,23 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .nav a.l{text-decoration:none;font-weight:500;padding:10px 0}.nav a.l:hover{text-decoration:underline;text-underline-offset:5px}
 @media(max-width:980px){.nav a.l{display:none}}
 @media(max-width:480px){.nav .in{gap:10px}.logo{font-size:24px;gap:8px}.logo img{width:52px;height:52px}.nav .btn{padding:10px 14px}}
-.hero{background:linear-gradient(var(--wall) 0 76%,var(--wall2) 76%);padding:clamp(20px,3vw,40px) max(5vw,16px) 34px}
-.top{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:end;justify-content:space-between;margin-bottom:clamp(18px,2.6vw,32px)}
-.top h1{flex:1 1 420px;max-width:15em}.top p{flex:0 1 340px}
-.shelf{display:flex;gap:clamp(6px,1.4vw,18px);height:clamp(330px,50vh,500px)}
-.n{position:relative;flex:1;padding:0;border:0;border-radius:999px 999px 6px 6px;overflow:hidden;background:#d98fa1;transition:flex .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 0 5px #fbe3e6,0 14px 0 -4px #cf8597}
-.n img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.n::before{content:"";position:absolute;inset:0;z-index:1;background:#6d1f3d;opacity:.42;transition:opacity .5s}
-.n::after{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse 60% 75% at 50% 0,#fff6dccc,#fff6dc00);opacity:0;transition:opacity .5s}
-.n[aria-pressed=true]{flex:1.9}.n[aria-pressed=true]::before{opacity:0}.n[aria-pressed=true]::after{opacity:1}
-.cap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:30px;min-height:52px}
-.cap b{font:400 24px/1.2 "Gilda Display",Georgia,serif}.cap .btn{margin-left:auto}.cap .btn+.btn{margin-left:-10px}
-@media(max-width:600px){.shelf{gap:12px}.n[aria-pressed=true]{flex:4.2}.cap .btn,.cap .btn+.btn{margin-left:0;width:100%}}
+.hero{overflow-x:clip;background:linear-gradient(var(--wall) 0 72%,var(--cream) 72%);padding:0 max(5vw,16px) clamp(8px,2vw,24px)}
+.buka{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(20px,4vw,56px)}
+.buka .kt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;padding:22px 0 26px}
+.buka h1{font-size:clamp(40px,4.3vw,62px)}.buka p{max-width:44ch;font-size:18px}
+.buka .tb{display:flex;flex-wrap:wrap;gap:12px}.buka .tb .btn{min-height:52px;padding:10px 28px}
+.buka .nl{font-weight:500;text-underline-offset:5px;padding:6px 0}
+.buka .ft{position:relative;min-height:clamp(340px,54vh,560px);margin-right:calc(-1*max(5vw,16px,(100vw - 1240px)/2));overflow:hidden;border-radius:300px 0 0 0;background:var(--wall2)}
+.buka .ft>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.buka .tg{position:absolute;right:max(5vw,16px,(100vw - 1240px)/2);bottom:22px;display:flex;flex-direction:column;align-items:flex-start;padding:12px 22px;border:0;border-radius:16px;background:var(--cream);text-align:left;line-height:1.35}
+.buka .tg b{font-weight:600}.buka .tg span{color:var(--rose);font-weight:600}.buka .tg:hover b{text-decoration:underline;text-underline-offset:4px}
+.kats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:clamp(18px,2.4vw,30px)}
+.kats a{display:block;text-decoration:none}
+.kats i{display:block;overflow:hidden;aspect-ratio:6/5;border-radius:16px;background:var(--wall2)}
+.kats .ps{overflow:visible;border-radius:0;background:none}.kats .ps img{object-fit:contain;filter:drop-shadow(0 12px 12px rgb(67 20 42/.26))}
+.kats img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}.kats a:hover img{transform:scale(1.05)}
+.kats b{display:block;margin-top:12px;font:400 22px/1.2 "Gilda Display",Georgia,serif}.kats span{font-size:15px;color:var(--soft)}
+@media(max-width:760px){.hero{background:linear-gradient(var(--wall) 0 640px,var(--cream) 640px)}.buka{display:block}.buka .kt{padding:18px 0 26px}.buka .ft{min-height:330px;margin-left:12vw;border-radius:200px 0 0 0}.kats{grid-template-columns:repeat(6,minmax(0,1fr))}.kats a{grid-column:span 2}.kats a:nth-child(-n+2){grid-column:span 3}.kats b{font-size:19px}}
 .rail{padding-bottom:clamp(30px,4vw,56px)}
 .head{display:flex;gap:20px;align-items:end;justify-content:space-between;margin-bottom:34px}
 .ar{display:flex;gap:8px;flex:none}.ar button{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:none;font-size:20px}.ar button:hover{background:var(--ink);color:#fff}

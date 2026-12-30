@@ -62,10 +62,6 @@ export const PRODUK: Produk[] = [
   { id: "cempaka", nama: "Cucuk Bunga Cempaka Emas", harga: 94500, kategori: "Sanggul" },
 ];
 
-/** Etalase depan. Tiap produk butuh foto tambahan berakhiran -b.jpg */
-export const ETALASE = ["kupu", "bdo086", "brs085", "jps240", "ats144"];
-export const ETALASE_AWAL = "brs085";
-
 /** Rel gantungan bros dan anting */
 export const GANTUNGAN = ["atx244", "brs101", "gws113", "kupu", "ats144", "brs099", "drop", "brs085", "bear"];
 

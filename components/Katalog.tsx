@@ -1,17 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import { pilihKategori, useKategori, type PilihanKategori } from "@/lib/kategori";
 import { KATEGORI, PRODUK, rupiah } from "@/lib/produk";
 import { TOKO } from "@/lib/toko";
 import BukaDetail from "./BukaDetail";
 import FotoProduk from "./FotoProduk";
 import TombolTambah from "./TombolTambah";
 
-const PILIHAN = ["Semua", ...KATEGORI] as const;
+const PILIHAN: PilihanKategori[] = ["Semua", ...KATEGORI];
 
 export default function Katalog() {
   const [cari, setCari] = useState("");
-  const [kategori, setKategori] = useState<(typeof PILIHAN)[number]>("Semua");
+  const kategori = useKategori();
   const kata = cari.trim().toLowerCase();
   const hasil = PRODUK.filter(
     (p) => (kategori === "Semua" || p.kategori === kategori) && `${p.nama} ${p.kategori}`.toLowerCase().includes(kata),
@@ -25,7 +26,7 @@ export default function Katalog() {
           <input type="search" placeholder="Cari: wig, mawar, bando" aria-label="Cari produk" value={cari} onChange={(e) => setCari(e.target.value)} />
           <div className="chips">
             {PILIHAN.map((k) => (
-              <button type="button" key={k} aria-pressed={k === kategori} onClick={() => setKategori(k)}>{k}</button>
+              <button type="button" key={k} aria-pressed={k === kategori} onClick={() => pilihKategori(k)}>{k}</button>
             ))}
           </div>
         </div>

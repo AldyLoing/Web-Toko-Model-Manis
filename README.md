@@ -8,10 +8,11 @@ Next.js 16, React 19, TypeScript. Butuh Node.js 20.9 atau lebih baru.
 Buka http://localhost:3000. Untuk versi produksi: `npm run build`, lalu `npm start`.
 
 ## Yang sering diubah
-- `lib/produk.ts`: produk, harga, kategori, isi etalase, dan rel gantungan. Harga `0` tampil sebagai "Tanya harga".
+- `lib/produk.ts`: produk, harga, kategori, dan rel gantungan. Harga `0` tampil sebagai "Tanya harga".
+- `components/Pembuka.tsx`: bagian paling atas. Foto kategorinya ada di `public/kategori/` (480×400). Kalau ada versi transparan bernama `[kategori]-T.webp` atau `[kategori]-T.png`, versi itu yang dipakai.
 - `lib/detail.ts`: isi pop-up detail (keterangan, ukuran, pilihan warna, link Tokopedia). Tiap produk harus punya satu entri.
 - `lib/toko.ts`: nomor WhatsApp, alamat, jam buka, dan link media sosial.
-- `public/produk/`: foto produk. Logo ada di `public/img/`. Nama file sama dengan `id` produk. Produk etalase butuh foto kedua berakhiran `-b.jpg`.
+- `public/produk/`: foto produk. Logo ada di `public/img/`. Nama file sama dengan `id` produk.
 - `lib/galeri.ts`: galeri sanggul. Fotonya di `public/galeri/`: `[kode]-T.webp` transparan, `[kode]-G1.webp` foto gaya.
 - `lib/foto-varian.json`: foto tiap warna atau model, diambil dari Tokopedia. Setelah mengubahnya, jalankan `node alat/unduh-foto-varian.mjs`. Hasilnya di `public/varian/`.
 - `app/globals.css`: seluruh tampilan.
