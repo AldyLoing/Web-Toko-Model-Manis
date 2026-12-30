@@ -9,6 +9,7 @@ Buka http://localhost:3000. Untuk versi produksi: `npm run build`, lalu `npm sta
 
 ## Yang sering diubah
 - `lib/produk.ts`: produk, harga, kategori, dan rel gantungan. Harga `0` tampil sebagai "Tanya harga".
+- `components/FotoUtama.tsx`: foto besar yang bergantian di atas. Tambah atau ganti fotonya di daftar `SOROTAN`.
 - `components/Pembuka.tsx`: bagian paling atas. Foto kategorinya ada di `public/kategori/` (480×400). Kalau ada versi transparan bernama `[kategori]-T.webp` atau `[kategori]-T.png`, versi itu yang dipakai.
 - `lib/detail.ts`: isi pop-up detail (keterangan, ukuran, pilihan warna, link Tokopedia). Tiap produk harus punya satu entri.
 - `lib/toko.ts`: nomor WhatsApp, alamat, jam buka, dan link media sosial.

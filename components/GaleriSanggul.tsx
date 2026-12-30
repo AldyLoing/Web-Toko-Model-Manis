@@ -6,6 +6,8 @@ import { GALERI_SANGGUL, fotoGaya, fotoPolos, type FotoGaleri } from "@/lib/gale
 import { bukaDetail } from "@/lib/popup";
 import { cariProduk, rupiah } from "@/lib/produk";
 
+const TAMPIL = GALERI_SANGGUL.filter((foto) => !foto.hanyaDetail);
+
 function Melayang({ foto }: { foto: FotoGaleri }) {
   const [gaya, setGaya] = useState(false);
   const produk = cariProduk(foto.id);
@@ -44,11 +46,11 @@ export default function GaleriSanggul() {
           </div>
         </div>
         <div className="lay" ref={deret} role="group" aria-label="Koleksi aksesoris sanggul">
-          {GALERI_SANGGUL.filter((foto) => !foto.tanpaPolos).map((foto) => <Melayang key={foto.kode} foto={foto} />)}
+          {TAMPIL.filter((foto) => !foto.tanpaPolos).map((foto) => <Melayang key={foto.kode} foto={foto} />)}
         </div>
       </div>
       <div className="strip" role="group" aria-label="Galeri foto sanggul" tabIndex={0}>
-        {GALERI_SANGGUL.map(({ id, kode }) => (
+        {TAMPIL.map(({ id, kode }) => (
           <button type="button" key={kode} aria-label={`Lihat detail ${cariProduk(id).nama}`} onClick={() => bukaDetail(id)}>
             <Image src={fotoGaya(kode)} alt="" width={1120} height={1400} sizes="(max-width: 740px) 280px, 480px" />
             <span>{cariProduk(id).nama}</span>

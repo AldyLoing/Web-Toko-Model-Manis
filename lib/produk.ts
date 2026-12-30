@@ -60,6 +60,23 @@ export const PRODUK: Produk[] = [
   { id: "semanggi8", nama: "Semanggi Sanggul 8 Kreasi", harga: 55000, kategori: "Sanggul" },
   { id: "sirkamemas", nama: "Sirkam Semanggi Variasi Emas", harga: 55000, kategori: "Sanggul" },
   { id: "cempaka", nama: "Cucuk Bunga Cempaka Emas", harga: 94500, kategori: "Sanggul" },
+  { id: "jaringmawar", nama: "Jepit Hairnet Mawar", harga: 23500, kategori: "Sanggul" },
+  { id: "jaringbunga", nama: "Jepit Hairnet Tiga Bunga", harga: 32500, kategori: "Sanggul" },
+  { id: "jepun", nama: "Jepit Bunga Jepun Bali", harga: 3000, kategori: "Sanggul" },
+  { id: "sandat5", nama: "Cucuk Sandat Kembang 5 BNG004", harga: 122000, kategori: "Sanggul" },
+  { id: "pucukemas", nama: "Cucuk Bunga Pucuk Emas Permata", harga: 41250, kategori: "Sanggul" },
+  { id: "jurai", nama: "Cucuk Sanggul Jurai Mutiara", harga: 35000, kategori: "Sanggul" },
+  { id: "gonjer", nama: "Cucuk Gonjer Mutiara Kristal", harga: 50000, kategori: "Sanggul" },
+  { id: "cucukpita", nama: "Cucuk Sanggul Pita dan Jurai Permata", harga: 28000, kategori: "Sanggul" },
+  { id: "pucukplastik", nama: "Bunga Sanggul Pucuk Emas BNG060", harga: 11500, kategori: "Sanggul" },
+  { id: "sanggulbali", nama: "Sanggul Bali", harga: 50000, kategori: "Sanggul" },
+  { id: "keongjepit", nama: "Jepit Keong Sanggul Cepol", harga: 40000, kategori: "Sanggul" },
+  { id: "keongkaret", nama: "Sanggul Keong Karet Besar", harga: 36000, kategori: "Sanggul" },
+  { id: "hairbun", nama: "Hairbun Donat", harga: 8000, kategori: "Sanggul" },
+  { id: "atisasak", nama: "Ati Sasak Lentur", harga: 15000, kategori: "Sanggul" },
+  { id: "topimini", nama: "Jepit Topi Mini Mutiara", harga: 15000, kategori: "Rambut" },
+  { id: "bebek", nama: "Jepit Bebek Hitam Polos", harga: 5000, kategori: "Rambut" },
+  { id: "giwangmutiara", nama: "Giwang Mutiara Xuping", harga: 0, kategori: "Perhiasan" },
 ];
 
 /** Rel gantungan bros dan anting */

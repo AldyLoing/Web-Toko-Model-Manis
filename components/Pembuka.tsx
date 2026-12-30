@@ -1,14 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { fotoGaya } from "@/lib/galeri";
 import { pilihKategori } from "@/lib/kategori";
-import { bukaDetail } from "@/lib/popup";
-import { PRODUK, cariProduk, rupiah, type Kategori } from "@/lib/produk";
+import { PRODUK, rupiah, type Kategori } from "@/lib/produk";
 import { TOKO } from "@/lib/toko";
-
-/** Produk pada foto utama. Kodenya ada di lib/galeri.ts */
-const UTAMA = { id: "krisan", kode: "MM-SGL-13" };
+import FotoUtama from "./FotoUtama";
 
 const PINTU: { kategori: Kategori; nama: string; foto: string }[] = [
   { kategori: "Sanggul", nama: "Aksesoris sanggul", foto: "sanggul" },
@@ -29,7 +25,6 @@ type Props = {
 };
 
 export default function Pembuka({ polos }: Props) {
-  const utama = cariProduk(UTAMA.id);
   return (
     <section className="hero">
       <div className="in">
@@ -43,13 +38,7 @@ export default function Pembuka({ polos }: Props) {
             </div>
             <a className="nl" href={TOKO.ulasan} target="_blank" rel="noopener noreferrer">Nilai 4,9 dari 297 penilaian di Tokopedia</a>
           </div>
-          <div className="ft">
-            <Image src={fotoGaya(UTAMA.kode)} alt="Perempuan berkebaya dengan deretan bunga krisan emas di sanggulnya" width={1120} height={1400} sizes="(max-width: 760px) 90vw, 55vw" loading="eager" fetchPriority="high" />
-            <button type="button" className="tg" onClick={() => bukaDetail(UTAMA.id)}>
-              <b>{utama.nama}</b>
-              <span>Mulai {rupiah(utama.harga)}</span>
-            </button>
-          </div>
+          <FotoUtama />
         </div>
         <nav className="kats" aria-label="Kategori produk">
           {PINTU.map(({ kategori, nama, foto }) => (

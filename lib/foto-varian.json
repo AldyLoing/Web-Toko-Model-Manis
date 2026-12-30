@@ -209,5 +209,63 @@
   "cempaka": {
     "BNG044": "aphluv/1997/1/1/8d6b1d47c06042e6b7e00b95c7bfd9d8~.jpeg",
     "BNG059": "aphluv/1997/1/1/4a0641c935db47f49217c88137b410c1~.jpeg"
+  },
+  "jaringmawar": {
+    "JPT001 Hitam": "VqbcmM/2024/8/17/5bfd4f46-cf8a-4c70-ba6d-927789508648.jpg",
+    "JPT001 Coklat Muda": "VqbcmM/2024/8/17/9f61e2df-026c-4112-b682-bf3c450cc764.jpg",
+    "JPT001 Coklat Tua": "VqbcmM/2024/8/17/c5d27a53-0ba5-48e8-8ec7-86259144915f.jpg",
+    "JPT013 Hitam": "VqbcmM/2024/8/17/4a5b42f4-3a7c-4adc-8eb4-eb5c8b47ec99.jpg",
+    "JPT013 Coklat Muda": "VqbcmM/2024/8/17/0a320f19-335d-421d-aae0-8457b9e5c90a.jpg",
+    "JPT013 Coklat Tua": "VqbcmM/2024/8/17/79c0b220-66f2-452e-83b1-f8b3bab97841.jpg"
+  },
+  "jaringbunga": {
+    "JPT012 Hitam": "VqbcmM/2024/8/17/a223b1b2-c348-4a19-b578-9d7ad4fcee16.jpg",
+    "JPT012 Coklat Muda": "VqbcmM/2024/8/17/9606b611-82a9-46fd-a9ba-8cabad36322b.jpg",
+    "JPT012 Coklat Tua": "VqbcmM/2024/8/17/afb31a5e-9440-4684-9f61-e03790446482.jpg",
+    "JPT011 Hitam": "VqbcmM/2024/8/17/fc65079e-7a05-4ab5-b929-6b8d3244e665.jpg",
+    "JPT011 Coklat Muda": "VqbcmM/2024/8/17/4c87d10c-eeae-4014-8896-3c2d93c51178.jpg",
+    "JPT011 Coklat Tua": "VqbcmM/2024/8/17/c1c85ba2-b3a0-4974-97a7-dced30361985.jpg"
+  },
+  "jurai": {
+    "CCK010": "aphluv/1997/1/1/e308b4dfde17452e978ec500e1cc36b1~.jpeg",
+    "CCK021": "aphluv/1997/1/1/7c1b812f18a340c0a249f8378c49ac48~.jpeg",
+    "CCK028": "aphluv/1997/1/1/80e6df67963f411f8fbc9bcf5e71be4c~.jpeg",
+    "CCK029": "aphluv/1997/1/1/7de71a8fbecf469c8833e1d4c82363f7~.jpeg",
+    "CCK041K": "aphluv/1997/1/1/2c51cc8f4e164822a2f8d5db0be091d3~.jpeg",
+    "CCK042K": "aphluv/1997/1/1/b7be78e8ed954b0f93f3e9e576032852~.jpeg"
+  },
+  "gonjer": {
+    "CCK047": "aphluv/1997/1/1/9b067805fde34601af7df00726d1ca93~.jpeg",
+    "CCK048": "aphluv/1997/1/1/9af54269f5db43ee8170787770a837b5~.jpeg"
+  },
+  "cucukpita": {
+    "CCK037": "aphluv/1997/1/1/8698d930bc9d4cd6bfab560e24c1342f~.jpeg",
+    "CCK039": "aphluv/1997/1/1/b95f88d45a1e48e183ee00931f61ba95~.jpeg"
+  },
+  "sanggulbali": {
+    "Hitam": "aphluv/1997/1/1/9429ac8c57c3403992b29aa0746c165f~.jpeg",
+    "Darkbrown": "aphluv/1997/1/1/ba93d5c3b998418199fd232431356388~.jpeg",
+    "Coklat": "aphluv/1997/1/1/db999a3eb4994aff99a39e6ea5007490~.jpeg",
+    "MP": "VqbcmM/2024/7/5/01ff29c8-308e-43d1-a2bc-d0266c26bdfb.jpg"
+  },
+  "keongjepit": {
+    "Hitam": "VqbcmM/2024/9/18/18428c6c-9ac0-4204-82ff-4ec0638d70fe.jpg",
+    "Darkbrown": "VqbcmM/2024/9/18/e2351353-632e-4412-8c3c-62daaacda746.jpg"
+  },
+  "hairbun": {
+    "S": "aphluv/1997/1/1/85ad009d80824d29892d8039be8da341~.jpeg",
+    "L": "aphluv/1997/1/1/4bbede467c304baab065101d16aa0098~.jpeg"
+  },
+  "bebek": {
+    "6 cm": "aphluv/1997/1/1/222ec525ef4247fd963eb5bc4a179118~.jpeg",
+    "8 cm": "aphluv/1997/1/1/ccdf3d1ea7c149ceb40c8be3e3b71124~.jpeg"
+  },
+  "giwangmutiara": {
+    "Gold 10 mm": "aphluv/1997/1/1/ba6f737ea996484f84ece75a1068df02~.jpeg",
+    "Gold 9 mm": "aphluv/1997/1/1/16933d9dc11a48fa9a15aae0048038d3~.jpeg",
+    "Gold 8 mm": "aphluv/1997/1/1/89447ebde11c4cd8b8a2f8b849e246a2~.jpeg",
+    "Gold 5 mm": "VqbcmM/2025/2/28/fa6e0b1a-c2ef-49da-9478-e91a31108733.jpg",
+    "Gold 4 mm": "VqbcmM/2025/2/28/fe12b237-c694-45a9-b2f4-f592592b946d.jpg",
+    "Silver 4 mm": "VqbcmM/2025/2/28/a5d936cc-c8c5-4906-aa31-f6a6631a4580.png"
   }
 }
