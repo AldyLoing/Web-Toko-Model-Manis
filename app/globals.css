@@ -30,13 +30,19 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .buka .tg{z-index:2;position:absolute;right:max(5vw,16px,(100vw - 1240px)/2);bottom:22px;display:flex;flex-direction:column;align-items:flex-start;padding:12px 22px;border:0;border-radius:16px;background:var(--cream);text-align:left;line-height:1.35}
 .buka .tg b{font-weight:600}.buka .tg span{color:var(--rose);font-weight:600}.buka .tg:hover b{text-decoration:underline;text-underline-offset:4px}
 @media(prefers-reduced-motion:reduce){.buka .ft>img,.buka .ft>img.on{transition:none}}
-.kats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:clamp(18px,2.4vw,30px)}
-.kats a{display:block;text-decoration:none}
-.kats i{display:block;overflow:hidden;aspect-ratio:6/5;border-radius:16px;background:var(--wall2)}
-.kats .ps{overflow:visible;border-radius:0;background:none}.kats .ps img{object-fit:contain;filter:drop-shadow(0 12px 12px rgb(67 20 42/.26))}
-.kats img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}@media(hover:hover){.kats a:hover img{transform:scale(1.05)}}
-.kats b{display:block;margin-top:12px;font:400 22px/1.2 "Gilda Display",Georgia,serif}.kats span{font-size:15px;color:var(--soft)}
-@media(max-width:760px){.hero{background:linear-gradient(var(--wall) 0 640px,var(--cream) 640px)}.buka{display:block}.buka .kt{padding:18px 0 26px}.buka .ft{min-height:330px;margin-left:12vw;border-radius:200px 0 0 0}.kats{grid-template-columns:repeat(6,minmax(0,1fr))}.kats a{grid-column:span 2}.kats a:nth-child(-n+2){grid-column:span 3}.kats b{font-size:19px}}
+.kats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.2vw,16px);margin-top:clamp(18px,2.4vw,30px)}
+.kats a{position:relative;display:flex;flex-direction:column;height:clamp(230px,20vw,270px);padding:18px 18px 0;border-radius:20px;overflow:hidden;background:var(--kt);color:var(--ink);text-decoration:none}
+.kats b{font:400 23px/1.12 "Gilda Display",Georgia,serif}.kats span{margin-top:4px;font-size:15px}
+.kats i{flex:1;min-height:0;margin:10px 0 14px}.kats i:not(.ps){margin:10px -18px 0}
+.kats img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.kats .ps img{object-fit:contain;filter:drop-shadow(0 10px 10px rgb(67 20 42/.24))}
+@media(hover:hover){.kats a:hover img{transform:scale(1.05)}}
+.kats .sanggul{--kt:#f9d9de}.kats .wig{--kt:#ead8cc}.kats .bros{--kt:#5b1533;color:#fff3ee}.kats .perhiasan{--kt:#eeb4c0}.kats .rambut{--kt:#fbe6d8}
+.kats .wig .ps{margin:6px -8px 0}.kats .wig .ps img{object-position:50% 100%;transform-origin:50% 100%;filter:none}
+.kats .perhiasan .ps{margin-inline:6px}
+@media(max-width:760px){.hero{background:var(--cream)}.buka{display:block;margin:0 calc(-1*max(5vw,16px));padding:0 max(5vw,16px);background:var(--wall)}.buka .kt{padding:18px 0 26px}.buka .ft{min-height:330px;margin-left:12vw;border-radius:200px 0 0 0}
+.kats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.kats a{height:212px;padding:16px 16px 0}
+.kats .sanggul{grid-column:1/-1;justify-content:center;height:164px;padding:0 0 0 18px}.kats .sanggul b{width:40%;font-size:clamp(23px,7vw,29px)}.kats .sanggul i{position:absolute;inset:14px 14px 14px auto;width:53%;margin:0}}
 .rail{padding-bottom:clamp(30px,4vw,56px)}
 .head{display:flex;gap:20px;align-items:end;justify-content:space-between;margin-bottom:34px}
 .ar{display:flex;gap:8px;flex:none}.ar button{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:none;font-size:20px}.ar button:hover{background:var(--ink);color:#fff}
@@ -155,8 +161,8 @@ html{scroll-padding-top:14px}
 a,button{-webkit-tap-highlight-color:transparent}
 .mg[data-gerak] .tr{transform:translateX(-50%)}
 .strip button[data-gerak] img{transform:scale(1.07)}
-.kats i,.p .foto,.btn,.nb a,.nb button{transition:transform .2s}
-.kats a:active i,.p .foto:active{transform:scale(.95)}.btn:active,.nb a:active,.nb button:active{transform:scale(.96)}
+.kats a,.p .foto,.btn,.nb a,.nb button{transition:transform .2s}
+.kats a:active,.p .foto:active{transform:scale(.96)}.btn:active,.nb a:active,.nb button:active{transform:scale(.96)}
 .kats[data-gerak=siap] a{opacity:0}
 .kats[data-gerak=masuk] a{animation:muncul .55s cubic-bezier(.2,.7,.2,1) both}
 .kats a:nth-child(2){animation-delay:.08s!important}.kats a:nth-child(3){animation-delay:.16s!important}.kats a:nth-child(4){animation-delay:.24s!important}.kats a:nth-child(5){animation-delay:.32s!important}

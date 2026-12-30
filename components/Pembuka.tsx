@@ -42,12 +42,12 @@ export default function Pembuka({ polos }: Props) {
         </div>
         <nav className="kats" aria-label="Kategori produk">
           {PINTU.map(({ kategori, nama, foto }) => (
-            <a key={kategori} href="#katalog" onClick={() => pilihKategori(kategori)}>
-              <i className={polos[foto] && "ps"}>
-                <Image src={polos[foto] ?? `/kategori/${foto}.webp`} alt="" width={480} height={400} sizes="(max-width: 760px) 50vw, 240px" loading="eager" />
-              </i>
+            <a key={kategori} className={foto} href="#katalog" onClick={() => pilihKategori(kategori)}>
               <b>{nama}</b>
               <span>Mulai {mulaiDari(kategori)}</span>
+              <i className={polos[foto] && "ps"}>
+                <Image src={polos[foto] ?? `/kategori/${foto}.webp`} alt="" width={720} height={600} sizes="(max-width: 760px) 60vw, 240px" loading="eager" />
+              </i>
             </a>
           ))}
         </nav>
