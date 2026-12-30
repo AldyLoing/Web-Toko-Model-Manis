@@ -17,4 +17,6 @@ export const TOKO = {
   instagram: "https://www.instagram.com/modelmanis_rtl/",
   tiktok: "https://www.tiktok.com/@modelmanisrtl",
   facebook: "https://www.facebook.com/tokomodelmanis/",
+  /** Web ORDERS, pembuat web ini */
+  pembuat: "https://www.teamorders2k25.com/",
 };
