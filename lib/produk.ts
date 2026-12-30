@@ -13,8 +13,8 @@ export type Detail = {
   ringkas: string;
   /** Baris spesifikasi: [nama, isi] */
   spek: [string, string][];
-  labelVarian?: string;
-  varian?: string[];
+  /** Pilihan pembeli, misalnya warna lalu ukuran */
+  pilihan?: { label: string; isi: string[] }[];
   catatan?: string;
   tokopedia: string;
 };
@@ -50,6 +50,16 @@ export const PRODUK: Produk[] = [
   { id: "gws113", nama: "Giwang Kupu-Kupu GWS113/114", harga: 13500, kategori: "Perhiasan" },
   { id: "brs099", nama: "Bros Pita Crystal BRS099", harga: 16500, kategori: "Bros" },
   { id: "bear", nama: "Giwang Anak Baby Bear GWS077", harga: 5000, kategori: "Perhiasan" },
+  { id: "jpt016", nama: "Jepit Hairnet Krisan Gold JPT016", harga: 5000, kategori: "Sanggul" },
+  { id: "rejuna", nama: "Bunga Pucuk Rejuna Beludru", harga: 14000, kategori: "Sanggul" },
+  { id: "mawarkain", nama: "Cucuk Mawar Kain BNG070/071", harga: 5500, kategori: "Sanggul" },
+  { id: "krisan", nama: "Semanggi Krisan Gliter Gold", harga: 15000, kategori: "Sanggul" },
+  { id: "sandat", nama: "Cucuk Sandat Doble Gold", harga: 20000, kategori: "Sanggul" },
+  { id: "pitadasi", nama: "Jepit Pita Hairnet Dasi", harga: 19500, kategori: "Sanggul" },
+  { id: "ramonna", nama: "Hairnet Sanggul Ramonna", harga: 20000, kategori: "Sanggul" },
+  { id: "semanggi8", nama: "Semanggi Sanggul 8 Kreasi", harga: 30000, kategori: "Sanggul" },
+  { id: "sirkamemas", nama: "Sirkam Semanggi Variasi Emas", harga: 30000, kategori: "Sanggul" },
+  { id: "cempaka", nama: "Cucuk Bunga Cempaka Emas", harga: 69500, kategori: "Sanggul" },
 ];
 
 /** Etalase depan. Tiap produk butuh foto tambahan berakhiran -b.jpg */
@@ -59,8 +69,6 @@ export const ETALASE_AWAL = "brs085";
 /** Rel gantungan bros dan anting */
 export const GANTUNGAN = ["atx244", "brs101", "gws113", "kupu", "ats144", "brs099", "drop", "brs085", "bear"];
 
-/** Bagian bunga sanggul buatan tangan */
-export const SANGGUL_PILIHAN = ["openrose", "orchid", "kantil"];
 
 export function cariProduk(id: string): Produk {
   const produk = PRODUK.find((p) => p.id === id);

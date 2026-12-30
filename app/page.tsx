@@ -1,7 +1,7 @@
-import BungaSanggul from "@/components/BungaSanggul";
 import CaraPesan from "@/components/CaraPesan";
 import DetailProduk from "@/components/DetailProduk";
 import Etalase from "@/components/Etalase";
+import GaleriSanggul from "@/components/GaleriSanggul";
 import Katalog from "@/components/Katalog";
 import Lokasi, { Kaki } from "@/components/Lokasi";
 import Navigasi from "@/components/Navigasi";
@@ -14,7 +14,7 @@ export default function Home() {
       <main id="top">
         <Etalase />
         <RelGantungan />
-        <BungaSanggul />
+        <GaleriSanggul />
         <Katalog />
         <CaraPesan />
         <Lokasi />

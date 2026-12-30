@@ -24,7 +24,7 @@ type Props = { id: string; nama: string; className?: string };
 /** Produk dengan pilihan warna atau model membuka pop-up dulu. */
 export default function TombolTambah({ id, nama, className }: Props) {
   const { baru, tambah } = useTambah();
-  const label = DETAIL[id].labelVarian;
+  const label = DETAIL[id].pilihan?.[0].label;
   if (label) {
     return (
       <button type="button" className={className} aria-label={`Pilih ${label} ${nama}`} onClick={() => bukaDetail(id)}>

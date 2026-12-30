@@ -12,6 +12,7 @@ Buka http://localhost:3000. Untuk versi produksi: `npm run build`, lalu `npm sta
 - `lib/detail.ts`: isi pop-up detail (keterangan, ukuran, pilihan warna, link Tokopedia). Tiap produk harus punya satu entri.
 - `lib/toko.ts`: nomor WhatsApp, alamat, jam buka, dan link media sosial.
 - `public/produk/`: foto produk. Logo ada di `public/img/`. Nama file sama dengan `id` produk. Produk etalase butuh foto kedua berakhiran `-b.jpg`.
+- `lib/galeri.ts`: galeri sanggul. Fotonya di `public/galeri/`: `[kode]-T.webp` transparan, `[kode]-G1.webp` foto gaya.
 - `app/globals.css`: seluruh tampilan.
 - `components/`: satu file per bagian halaman.
 

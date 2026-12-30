@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { DETAIL } from "@/lib/detail";
+import { semuaFoto } from "@/lib/galeri";
 import { kunciBarang } from "@/lib/keranjang";
 import { tutupDetail, useDetailAktif } from "@/lib/popup";
 import { cariProduk, rupiah } from "@/lib/produk";
@@ -17,9 +18,12 @@ function Jendela({ id }: { id: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const produk = cariProduk(id);
   const detail = DETAIL[id];
-  const [varian, setVarian] = useState<string>();
+  const pilihan = detail.pilihan ?? [];
+  const [terpilih, setTerpilih] = useState<(string | undefined)[]>([]);
+  const foto = semuaFoto(id);
+  const [tampil, setTampil] = useState(foto[0]);
   const { baru, tambah } = useTambah();
-  const perluPilih = !!detail.varian && !varian;
+  const belum = pilihan.find((_, i) => !terpilih[i]);
 
   useEffect(() => {
     const jendela = dialog.current;
@@ -31,7 +35,16 @@ function Jendela({ id }: { id: string }) {
   return (
     <dialog className="dtl" ref={dialog} aria-labelledby="judul-detail" onClose={tutupDetail} onClick={(e) => e.target === dialog.current && tutup()}>
       <div className="gb">
-        <Image src={`/produk/${id}.jpg`} alt={produk.nama} width={900} height={900} sizes="(max-width: 700px) 100vw, 480px" loading="eager" />
+        <Image src={tampil} alt={produk.nama} width={900} height={900} sizes="(max-width: 700px) 100vw, 480px" loading="eager" />
+        {foto.length > 1 && (
+          <div className="pilih" role="group" aria-label="Foto lain">
+            {foto.map((f, i) => (
+              <button type="button" key={f} aria-pressed={f === tampil} aria-label={`Foto ${i + 1} dari ${foto.length}`} onClick={() => setTampil(f)}>
+                <Image src={f} alt="" width={120} height={120} sizes="58px" />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
       <div className="is">
         <div className="ats">
@@ -48,19 +61,19 @@ function Jendela({ id }: { id: string }) {
             </div>
           ))}
         </dl>
-        {detail.varian && (
-          <fieldset>
-            <legend>Pilih {detail.labelVarian}</legend>
+        {pilihan.map(({ label, isi }, i) => (
+          <fieldset key={label}>
+            <legend>Pilih {label}</legend>
             <div className="chips">
-              {detail.varian.map((v) => (
-                <button type="button" key={v} aria-pressed={v === varian} onClick={() => setVarian(v)}>{v}</button>
+              {isi.map((v) => (
+                <button type="button" key={v} aria-pressed={v === terpilih[i]} onClick={() => setTerpilih(pilihan.map((_, k) => (k === i ? v : terpilih[k])))}>{v}</button>
               ))}
             </div>
           </fieldset>
-        )}
+        ))}
         {detail.catatan && <p className="ct">{detail.catatan}</p>}
-        <button type="button" className="btn" disabled={perluPilih} onClick={() => tambah(kunciBarang(id, varian))}>
-          {baru ? "Ditambahkan" : perluPilih ? `Pilih ${detail.labelVarian} dulu` : "Masukkan keranjang"}
+        <button type="button" className="btn" disabled={!!belum} onClick={() => tambah(kunciBarang(id, terpilih.join(", ")))}>
+          {baru ? "Ditambahkan" : belum ? `Pilih ${belum.label} dulu` : "Masukkan keranjang"}
         </button>
         <a className="tk" href={detail.tokopedia} target="_blank" rel="noopener noreferrer">Lihat di Tokopedia</a>
       </div>

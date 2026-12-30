@@ -11,12 +11,15 @@ const KUNCI = "mm-keranjang";
 const KOSONG: Keranjang = { isi: {}, catatan: "" };
 const PEMISAH = "::";
 
-/** Kunci keranjang: id produk, ditambah varian bila ada. */
+/** Kunci keranjang: id produk, ditambah varian bila ada, misalnya "rejuna::Merah, Besar". */
 export const kunciBarang = (id: string, varian?: string) => (varian ? `${id}${PEMISAH}${varian}` : id);
 
 function masihAda(kunci: string) {
   const [id, varian] = kunci.split(PEMISAH);
-  return PRODUK.some((p) => p.id === id) && (!varian || !!DETAIL[id]?.varian?.includes(varian));
+  if (!PRODUK.some((p) => p.id === id)) return false;
+  const pilihan = DETAIL[id].pilihan ?? [];
+  const bagian = varian ? varian.split(", ") : [];
+  return bagian.length === pilihan.length && bagian.every((b, i) => pilihan[i].isi.includes(b));
 }
 
 const pendengar = new Set<() => void>();
