@@ -7,6 +7,8 @@ export type Produk = {
   /** Harga normal, bukan harga promo. 0 tampil sebagai "Tanya harga" */
   harga: number;
   kategori: Kategori;
+  /** Pakai foto varian ini di katalog, bukan public/produk. Namanya ada di lib/foto-varian.json */
+  fotoDari?: string;
 };
 
 export type Detail = {
@@ -77,6 +79,16 @@ export const PRODUK: Produk[] = [
   { id: "topimini", nama: "Jepit Topi Mini Mutiara", harga: 15000, kategori: "Rambut" },
   { id: "bebek", nama: "Jepit Bebek Hitam Polos", harga: 5000, kategori: "Rambut" },
   { id: "giwangmutiara", nama: "Giwang Mutiara Xuping", harga: 0, kategori: "Perhiasan" },
+  { id: "mahkota", nama: "Mahkota Silver Rhinestone", harga: 36000, kategori: "Sanggul" },
+  { id: "kristal6", nama: "Cucuk Kristal Pengantin Isi 6", harga: 46500, kategori: "Sanggul" },
+  { id: "alpaka", nama: "Cucuk Sanggul Alpaka Jurai Mutiara", harga: 86000, kategori: "Sanggul" },
+  { id: "sirkamkristal", nama: "Sirkam Bunga Kristal", harga: 39500, kategori: "Sanggul", fotoDari: "SKM045" },
+  { id: "semanggi086", nama: "Semanggi Bunga Emas BNG086", harga: 50000, kategori: "Sanggul", fotoDari: "BNG086" },
+  { id: "pucukrani", nama: "Bunga Pucuk Rani", harga: 31000, kategori: "Sanggul" },
+  { id: "tagel", nama: "Sanggul Tagel Sirkam", harga: 42000, kategori: "Sanggul" },
+  { id: "sangguljawa", nama: "Sanggul Jawa TK", harga: 50000, kategori: "Sanggul", fotoDari: "Sanggul Jawa TK" },
+  { id: "jedaijepun", nama: "Jedai Bunga Jepun JPS161", harga: 6900, kategori: "Rambut" },
+  { id: "sabukmutiara", nama: "Sabuk Mutiara Elastis SBK025", harga: 23000, kategori: "Perhiasan" },
 ];
 
 /** Rel gantungan bros dan anting */
