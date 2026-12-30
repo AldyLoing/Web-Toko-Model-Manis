@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { DETAIL } from "@/lib/detail";
 import { semuaFoto } from "@/lib/galeri";
-import { kunciBarang } from "@/lib/keranjang";
+import { kunciBarang, ubahJumlah } from "@/lib/keranjang";
 import { tutupDetail, useDetailAktif } from "@/lib/popup";
 import { cariProduk, rupiah } from "@/lib/produk";
 import { fotoVarian } from "@/lib/varian";
@@ -24,14 +24,24 @@ function Jendela({ id }: { id: string }) {
   const foto = semuaFoto(id);
   const [tampil, setTampil] = useState(foto[0]);
   const { baru, tambah } = useTambah();
-  const belum = pilihan.find((_, i) => !terpilih[i]);
+  const urutanBelum = pilihan.findIndex((_, i) => !terpilih[i]);
+  const belum = pilihan[urutanBelum];
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const jendela = dialog.current;
     if (jendela && !jendela.open) jendela.showModal();
+    return () => jendela?.close();
   }, []);
 
   const tutup = () => dialog.current?.close();
+  const masukkan = () => {
+    if (belum) return dialog.current?.querySelectorAll("fieldset")[urutanBelum].scrollIntoView({ behavior: "smooth", block: "center" });
+    const kunci = kunciBarang(id, terpilih.join(", "));
+    if (!matchMedia("(max-width: 700px)").matches) return tambah(kunci);
+    // Di HP pop-up ditutup dulu, supaya angka di ikon keranjang terlihat bertambah.
+    tutup();
+    setTimeout(() => ubahJumlah(kunci, 1), 300);
+  };
   const pilih = (kelompok: number, nilai: string) => {
     setTerpilih(pilihan.map((_, k) => (k === kelompok ? nilai : terpilih[k])));
     const gambar = fotoVarian(id, nilai);
@@ -39,8 +49,9 @@ function Jendela({ id }: { id: string }) {
   };
 
   return (
-    <dialog className="dtl" ref={dialog} aria-labelledby="judul-detail" onClose={tutupDetail} onClick={(e) => e.target === dialog.current && tutup()}>
+    <dialog className="dtl" ref={dialog} aria-labelledby="judul-detail" onClose={() => !dialog.current?.open && tutupDetail()} onClick={(e) => e.target === dialog.current && tutup()}>
       <div className="gb">
+        <button type="button" className="x xh" aria-label="Tutup" onClick={tutup}>×</button>
         <Image key={tampil} src={tampil} alt={produk.nama} width={900} height={900} sizes="(max-width: 700px) 100vw, 480px" loading="eager" />
         {foto.length > 1 && (
           <div className="pilih" role="group" aria-label="Foto lain">
@@ -84,9 +95,11 @@ function Jendela({ id }: { id: string }) {
           </fieldset>
         ))}
         {detail.catatan && <p className="ct">{detail.catatan}</p>}
-        <button type="button" className="btn" disabled={!!belum} onClick={() => tambah(kunciBarang(id, terpilih.join(", ")))}>
-          {baru ? "Ditambahkan" : belum ? `Pilih ${belum.label} dulu` : "Masukkan keranjang"}
-        </button>
+        <div className="beli">
+          <button type="button" className={belum ? "btn blm" : "btn"} onClick={masukkan}>
+            {baru ? "Ditambahkan" : belum ? `Pilih ${belum.label} dulu` : "Masukkan keranjang"}
+          </button>
+        </div>
         <a className="tk" href={detail.tokopedia} target="_blank" rel="noopener noreferrer">Lihat di Tokopedia</a>
       </div>
     </dialog>

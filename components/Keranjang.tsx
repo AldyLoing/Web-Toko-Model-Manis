@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { ubahCatatan, ubahJumlah, useKeranjang } from "@/lib/keranjang";
+import { bukaKeranjang, tutupKeranjang, useKeranjangTerbuka } from "@/lib/popup";
 import { rupiah } from "@/lib/produk";
 import { fotoVarian } from "@/lib/varian";
 import FotoProduk from "./FotoProduk";
@@ -9,14 +10,20 @@ import FotoProduk from "./FotoProduk";
 export default function Keranjang() {
   const dialog = useRef<HTMLDialogElement>(null);
   const { baris, catatan, jumlah, totalTampil, tautanWa } = useKeranjang();
+  const terbuka = useKeranjangTerbuka();
   const tutup = () => dialog.current?.close();
+
+  useEffect(() => {
+    if (terbuka) dialog.current?.showModal();
+    else dialog.current?.close();
+  }, [terbuka]);
 
   return (
     <>
-      <button type="button" className="btn" onClick={() => dialog.current?.showModal()}>
+      <button type="button" className="btn" onClick={bukaKeranjang}>
         Keranjang ({jumlah})
       </button>
-      <dialog className="laci" ref={dialog} aria-labelledby="judul-keranjang" onClick={(e) => e.target === dialog.current && tutup()}>
+      <dialog className="laci" ref={dialog} aria-labelledby="judul-keranjang" onClose={() => !dialog.current?.open && tutupKeranjang()} onClick={(e) => e.target === dialog.current && tutup()}>
         <div className="c">
           <header>
             <h2 id="judul-keranjang">Keranjang</h2>

@@ -16,6 +16,7 @@ Buka http://localhost:3000. Untuk versi produksi: `npm run build`, lalu `npm sta
 - `public/produk/`: foto produk. Logo ada di `public/img/`. Nama file sama dengan `id` produk.
 - `lib/galeri.ts`: galeri sanggul. Fotonya di `public/galeri/`: `[kode]-T.webp` transparan, `[kode]-G1.webp` foto gaya.
 - `lib/foto-varian.json`: foto tiap warna atau model, diambil dari Tokopedia. Setelah mengubahnya, jalankan `node alat/unduh-foto-varian.mjs`. Hasilnya di `public/varian/`.
+- `components/NavBawah.tsx`: menu di bawah layar HP. `components/GerakHp.tsx`: animasi HP, dipicu posisi di layar.
 - `app/globals.css`: seluruh tampilan.
 - `components/`: satu file per bagian halaman.
 

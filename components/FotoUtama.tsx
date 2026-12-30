@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { fotoGaya } from "@/lib/galeri";
 import { bukaDetail } from "@/lib/popup";
 import { cariProduk, rupiah } from "@/lib/produk";
@@ -20,7 +20,11 @@ export default function FotoUtama() {
   const [aktif, setAktif] = useState(0);
   // Foto lain baru dimuat setelah foto pertama, supaya halaman cepat terbuka.
   const [muatSemua, setMuatSemua] = useState(false);
+  const mulai = useRef(0);
   const produk = cariProduk(SOROTAN[aktif].id);
+  const geser = (jarak: number) => {
+    if (Math.abs(jarak) > 40) setAktif((aktif + (jarak < 0 ? 1 : SOROTAN.length - 1)) % SOROTAN.length);
+  };
 
   useEffect(() => {
     const jeda = setTimeout(() => setMuatSemua(true), 1200);
@@ -34,7 +38,11 @@ export default function FotoUtama() {
   }, [aktif]);
 
   return (
-    <div className="ft">
+    <div
+      className="ft"
+      onTouchStart={(e) => (mulai.current = e.touches[0].clientX)}
+      onTouchEnd={(e) => geser(e.changedTouches[0].clientX - mulai.current)}
+    >
       {SOROTAN.map(({ kode, alt }, i) =>
         i === 0 || muatSemua ? (
           <Image

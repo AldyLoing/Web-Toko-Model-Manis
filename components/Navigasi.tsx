@@ -11,8 +11,8 @@ export default function Navigasi() {
         </a>
         <a className="l" href="#sanggul">Koleksi aksesoris sanggul</a>
         <a className="l" href="#katalog">Katalog</a>
-        <a className="l" href="#pesan">Cara pesan</a>
-        <a className="l" href="#lokasi">Lokasi</a>
+        <a className="l tb" href="#pesan">Cara pesan</a>
+        <a className="l hp" href="#lokasi">Lokasi</a>
         <Keranjang />
       </div>
     </header>
