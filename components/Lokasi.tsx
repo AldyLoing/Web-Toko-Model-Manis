@@ -39,6 +39,7 @@ export function Kaki() {
           <a href={TOKO.tiktok}>TikTok</a>
           <a href={TOKO.facebook}>Facebook</a>
         </nav>
+        <p className="pw">Powered by ORDERS</p>
       </div>
     </footer>
   );

@@ -18,7 +18,6 @@ const LAMA_TAMPIL = 5000;
 
 export default function FotoUtama() {
   const [aktif, setAktif] = useState(0);
-  const [ditunjuk, setDitunjuk] = useState(false);
   // Foto lain baru dimuat setelah foto pertama, supaya halaman cepat terbuka.
   const [muatSemua, setMuatSemua] = useState(false);
   const produk = cariProduk(SOROTAN[aktif].id);
@@ -29,17 +28,13 @@ export default function FotoUtama() {
   }, []);
 
   useEffect(() => {
-    if (ditunjuk || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const jeda = setTimeout(() => setAktif((aktif + 1) % SOROTAN.length), LAMA_TAMPIL);
     return () => clearTimeout(jeda);
-  }, [aktif, ditunjuk]);
+  }, [aktif]);
 
   return (
-    <div
-      className="ft"
-      onPointerEnter={(e) => e.pointerType === "mouse" && setDitunjuk(true)}
-      onPointerLeave={() => setDitunjuk(false)}
-    >
+    <div className="ft">
       {SOROTAN.map(({ kode, alt }, i) =>
         i === 0 || muatSemua ? (
           <Image
