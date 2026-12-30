@@ -9,7 +9,7 @@ export default function Navigasi() {
           <Image src="/img/logo.svg" alt="Logo Model Manis RTL" width={60} height={60} />
           Model Manis
         </a>
-        <a className="l" href="#sanggul">Koleksi sanggul</a>
+        <a className="l" href="#sanggul">Koleksi aksesoris sanggul</a>
         <a className="l" href="#katalog">Katalog</a>
         <a className="l" href="#pesan">Cara pesan</a>
         <a className="l" href="#lokasi">Lokasi</a>

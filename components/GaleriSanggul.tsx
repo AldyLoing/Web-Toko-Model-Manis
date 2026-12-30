@@ -35,7 +35,7 @@ export default function GaleriSanggul() {
       <div className="in">
         <div className="head">
           <div>
-            <h2>Koleksi sanggul</h2>
+            <h2>Koleksi aksesoris sanggul</h2>
             <p>Mawar, anggrek, dan kantil emas untuk kebaya, pesta, wisuda, dan upacara.</p>
           </div>
           <div className="ar">
@@ -43,10 +43,9 @@ export default function GaleriSanggul() {
             <button type="button" aria-label="Produk berikutnya" onClick={() => geser(1)}>→</button>
           </div>
         </div>
-        <div className="lay" ref={deret} role="group" aria-label="Koleksi sanggul">
+        <div className="lay" ref={deret} role="group" aria-label="Koleksi aksesoris sanggul">
           {GALERI_SANGGUL.filter((foto) => !foto.tanpaPolos).map((foto) => <Melayang key={foto.kode} foto={foto} />)}
         </div>
-        <p className="ai">Foto di galeri ini dibuat dengan bantuan AI dari foto produk asli. Foto aslinya ada di detail tiap produk.</p>
       </div>
       <div className="strip" role="group" aria-label="Galeri foto sanggul" tabIndex={0}>
         {GALERI_SANGGUL.map(({ id, kode }) => (
