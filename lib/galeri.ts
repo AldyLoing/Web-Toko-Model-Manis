@@ -7,6 +7,8 @@ export type FotoGaleri = {
   tanpaPolos?: boolean;
   /** true kalau fotonya hanya dipakai di pop-up detail, tidak di galeri */
   hanyaDetail?: boolean;
+  /** true kalau foto katalognya sama dengan foto transparan, supaya tidak tampil dua kali di pop-up */
+  tanpaAsli?: boolean;
 };
 
 /** Galeri kategori Sanggul. Urutan di sini adalah urutan tampil. */
@@ -40,7 +42,7 @@ export const GALERI_SANGGUL: FotoGaleri[] = [
   { id: "hairbun", kode: "MM-SGL-22" },
   { id: "cempaka", kode: "MM-SGL-19", tanpaPolos: true },
   { id: "atisasak", kode: "MM-SGL-20", hanyaDetail: true },
-  { id: "topimini", kode: "MM-SGL-23", hanyaDetail: true },
+  { id: "topimini", kode: "MM-SGL-23", hanyaDetail: true, tanpaAsli: true },
   { id: "keongkaret", kode: "MM-SGL-26", hanyaDetail: true },
   { id: "bebek", kode: "MM-SGL-30", hanyaDetail: true },
   { id: "giwangmutiara", kode: "MM-SGL-34", hanyaDetail: true },
@@ -54,5 +56,5 @@ export function semuaFoto(id: string): string[] {
   const galeri = GALERI_SANGGUL.find((g) => g.id === id);
   const asli = `/produk/${id}.jpg`;
   if (!galeri) return [asli];
-  return [fotoGaya(galeri.kode), ...(galeri.tanpaPolos ? [] : [fotoPolos(galeri.kode)]), asli];
+  return [fotoGaya(galeri.kode), ...(galeri.tanpaPolos ? [] : [fotoPolos(galeri.kode)]), ...(galeri.tanpaAsli ? [] : [asli])];
 }
