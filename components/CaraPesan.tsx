@@ -1,4 +1,5 @@
 import { TOKO } from "@/lib/toko";
+import Rekening from "./Rekening";
 
 export default function CaraPesan() {
   return (
@@ -11,6 +12,7 @@ export default function CaraPesan() {
             <li><b>Kirim lewat WhatsApp</b>Daftar pesanan sudah tertulis, tinggal kirim. Kamu dapat harga spesial dari toko.</li>
             <li><b>Konfirmasi dan bayar</b>Kami kabari harga, stok, dan ongkir, lalu pesanan dikirim atau diambil di toko.</li>
           </ol>
+          <Rekening />
         </div>
         <div className="r">
           <div className="big">4,9</div>

@@ -6,6 +6,8 @@ export const TOKO = {
     { nomor: "6285142919696", tampil: "0851-4291-9696" },
     { nomor: "6282293841236", tampil: "0822-9384-1236" },
   ],
+  /** Satu-satunya rekening untuk pembayaran */
+  rekening: { bank: "BCA", nomor: "0401287808", atasNama: "Liga Pinda S" },
   telepon: "0361-437191",
   alamat: "Jl. Wahidin No. 34, Pemecutan Kaja, Denpasar Utara, Bali.",
   petunjuk: "Jalan satu arah, toko ada di sisi kanan.",

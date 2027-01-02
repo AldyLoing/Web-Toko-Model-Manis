@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { ubahCatatan, ubahJumlah, useKeranjang } from "@/lib/keranjang";
 import { bukaKeranjang, tutupKeranjang, useKeranjangTerbuka } from "@/lib/popup";
 import { rupiah } from "@/lib/produk";
+import { TOKO } from "@/lib/toko";
 import { fotoVarian } from "@/lib/varian";
 import FotoProduk from "./FotoProduk";
 
@@ -55,6 +56,9 @@ export default function Keranjang() {
             <span>{totalTampil}</span>
           </div>
           <p className="kw">Kirim pesananmu, nanti kami balas dengan harga spesial dari toko.</p>
+          <p className="kr">
+            Bayar setelah pesanan dikonfirmasi, hanya ke <b>{TOKO.rekening.bank} {TOKO.rekening.nomor}</b> a.n. {TOKO.rekening.atasNama}.
+          </p>
           {jumlah > 0 ? (
             <a className="btn" href={tautanWa} target="_blank" rel="noopener noreferrer">Pesan lewat WhatsApp</a>
           ) : (

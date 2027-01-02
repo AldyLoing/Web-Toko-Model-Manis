@@ -130,6 +130,11 @@ dialog::backdrop{background:#43142a88}
 .tw svg{flex:none;width:26px;height:26px;color:var(--wa)}.tw b{display:block;font-size:16px}.tw:hover b{text-decoration:underline;text-underline-offset:4px}
 .dtl .hg small{margin-left:8px;color:var(--soft);font-size:15px;font-weight:400}.kw{margin-bottom:12px;color:var(--wa);font-weight:500;line-height:1.4}
 
+/* Rekening pembayaran */
+.rek{margin-top:8px;padding:18px 20px;border-radius:16px;background:var(--cream)}.rek div{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:8px}
+.rek b{display:block;font-size:22px;line-height:1.3;font-variant-numeric:tabular-nums}.rek .btn{min-width:150px}
+.kr{margin-bottom:12px;font-size:15px;line-height:1.4}
+
 /* Pilihan varian dengan foto */
 .dtl .chips .vr{display:inline-flex;align-items:center;gap:10px;padding:4px 16px 4px 4px;border-radius:12px;text-align:left}
 .dtl .vr img{width:48px;height:48px;border-radius:9px;object-fit:cover;background:#fbe9ea}
