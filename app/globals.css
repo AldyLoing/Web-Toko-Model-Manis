@@ -83,7 +83,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:30px 20px}
 @media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}}
 .p{display:flex;flex-direction:column}.p img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#f7e4e4}
-.p h3{font:500 16px/1.35 Figtree,sans-serif;margin:12px 0 4px}.p span{font-weight:600;color:var(--rose);margin-bottom:12px}
+.p h3{font:500 16px/1.35 Figtree,sans-serif;margin:12px 0 4px}.p span{font-weight:600;color:var(--rose)}
 .p button{margin-top:auto;min-height:44px;border-radius:99px;border:1.5px solid var(--rose);background:none;color:var(--rose);font-weight:600}.p button:hover{background:var(--rose);color:#fff}
 .note{font-size:14px;color:var(--soft);margin-top:28px}
 .ord{background:var(--wall)}.ord .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px)}
@@ -121,6 +121,14 @@ dialog::backdrop{background:#43142a88}
 .dtl fieldset{border:0;padding:0;margin:0 0 20px}.dtl legend{font-weight:600;padding:0;margin-bottom:10px}.dtl .chips button{min-height:44px;padding:8px 16px}
 .dtl .btn{width:100%}.dtl .beli{position:sticky;bottom:0;padding:12px 0;background:var(--cream)}.dtl .beli .blm{opacity:1;background:#ecd3d7;color:#6b3a4c}.dtl .ct{margin-bottom:8px!important}.dtl .ct{font-size:15px;color:var(--soft);margin:0 0 18px}.dtl .tk{display:inline-block;margin:0 0 14px;padding:8px 0}
 @media(max-width:700px){.dtl{margin:auto auto 0;width:100%;max-width:none;height:94dvh;border-radius:18px 18px 0 0}.dtl[open]{display:block;overflow:auto}.dtl .gb{height:36dvh}.dtl .is{overflow:visible}}
+
+/* Harga spesial lewat WhatsApp */
+:root{--wa:#1c6b47}
+.lw{display:flex;align-items:center;gap:5px;color:var(--wa);font-size:14px;font-weight:500;line-height:1.3}.lw svg{flex:none;width:15px;height:15px}
+.p .lw{margin:3px 0 12px}.mg .lw{justify-content:center;margin-top:3px}
+.tw{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:11px 14px;border-radius:14px;background:#e3f0e6;color:#17482f;font-size:15px;line-height:1.35;text-decoration:none}
+.tw svg{flex:none;width:26px;height:26px;color:var(--wa)}.tw b{display:block;font-size:16px}.tw:hover b{text-decoration:underline;text-underline-offset:4px}
+.dtl .hg small{margin-left:8px;color:var(--soft);font-size:15px;font-weight:400}.kw{margin-bottom:12px;color:var(--wa);font-weight:500;line-height:1.4}
 
 /* Pilihan varian dengan foto */
 .dtl .chips .vr{display:inline-flex;align-items:center;gap:10px;padding:4px 16px 4px 4px;border-radius:12px;text-align:left}

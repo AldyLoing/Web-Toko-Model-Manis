@@ -8,8 +8,8 @@ export default function CaraPesan() {
           <h2>Cara pesan</h2>
           <ol>
             <li><b>Pilih produk</b>Masukkan ke keranjang, tulis warna atau ukuran di catatan.</li>
-            <li><b>Kirim lewat WhatsApp</b>Daftar pesanan sudah tertulis, tinggal kirim.</li>
-            <li><b>Konfirmasi dan bayar</b>Kami cek stok dan ongkir, lalu pesanan dikirim atau diambil di toko.</li>
+            <li><b>Kirim lewat WhatsApp</b>Daftar pesanan sudah tertulis, tinggal kirim. Kamu dapat harga spesial dari toko.</li>
+            <li><b>Konfirmasi dan bayar</b>Kami kabari harga, stok, dan ongkir, lalu pesanan dikirim atau diambil di toko.</li>
           </ol>
         </div>
         <div className="r">

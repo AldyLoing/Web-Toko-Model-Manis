@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { DETAIL } from "./detail";
 import { PRODUK, cariProduk, rupiah } from "./produk";
-import { TOKO } from "./toko";
+import { TOKO, tautanWa } from "./toko";
 
 type Keranjang = { isi: Record<string, number>; catatan: string };
 
@@ -79,15 +79,15 @@ export function useKeranjang() {
   const pesan = [
     `Halo ${TOKO.nama}, saya mau pesan:`,
     ...baris.map((b) => `- ${b.produk.nama}${b.varian ? `, ${b.varian}` : ""} x${b.jumlah} (${rupiah(b.produk.harga)})`),
-    `Perkiraan total: ${totalTampil}`,
+    `Total harga online: ${totalTampil}`,
     ...(catatan.trim() ? [`Catatan: ${catatan.trim()}`] : []),
-    "Mohon info stok dan ongkirnya. Terima kasih.",
+    "Mohon info harga spesial lewat WA, stok, dan ongkirnya. Terima kasih.",
   ].join("\n");
   return {
     baris,
     catatan,
     jumlah,
     totalTampil,
-    tautanWa: `https://wa.me/${TOKO.waPesanan}?text=${encodeURIComponent(pesan)}`,
+    tautanWa: tautanWa(pesan),
   };
 }

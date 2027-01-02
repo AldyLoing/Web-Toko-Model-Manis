@@ -51,9 +51,10 @@ export default function Keranjang() {
           <label htmlFor="catatan">Catatan warna, ukuran, atau alamat</label>
           <textarea id="catatan" value={catatan} onChange={(e) => ubahCatatan(e.target.value)} />
           <div className="tot">
-            <span>Perkiraan total</span>
+            <span>Total harga online</span>
             <span>{totalTampil}</span>
           </div>
+          <p className="kw">Kirim pesananmu, nanti kami balas dengan harga spesial dari toko.</p>
           {jumlah > 0 ? (
             <a className="btn" href={tautanWa} target="_blank" rel="noopener noreferrer">Pesan lewat WhatsApp</a>
           ) : (

@@ -20,3 +20,6 @@ export const TOKO = {
   /** Web ORDERS, pembuat web ini */
   pembuat: "https://www.teamorders2k25.com/",
 };
+
+/** Tautan WhatsApp ke nomor pesanan dengan pesan yang sudah tertulis. */
+export const tautanWa = (pesan: string) => `https://wa.me/${TOKO.waPesanan}?text=${encodeURIComponent(pesan)}`;

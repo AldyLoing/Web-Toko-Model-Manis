@@ -7,6 +7,7 @@ import { KATEGORI, PRODUK, rupiah } from "@/lib/produk";
 import { TOKO } from "@/lib/toko";
 import BukaDetail from "./BukaDetail";
 import FotoProduk from "./FotoProduk";
+import { LabelWa } from "./HargaWa";
 import TombolTambah from "./TombolTambah";
 
 /** Banyaknya produk per tahap di HP. Di laptop semua langsung tampil. */
@@ -51,6 +52,7 @@ export default function Katalog() {
               </BukaDetail>
               <h3>{p.nama}</h3>
               <span>{rupiah(p.harga)}</span>
+              <LabelWa />
               <TombolTambah id={p.id} nama={p.nama} />
             </article>
           ))}
@@ -62,7 +64,7 @@ export default function Katalog() {
         )}
         {hasil.length === 0 && <p>Belum ada yang cocok. Coba kata lain, atau tanyakan lewat WhatsApp.</p>}
         <p className="note">
-          Harga normal mulai dari, belum termasuk promo Tokopedia, per akhir Desember 2026. Harga dan stok akhir dikonfirmasi lewat WhatsApp. Produk lain ada di{" "}
+          Harga yang tertulis adalah harga normal di toko online, belum termasuk promo, per akhir Desember 2026. Pesan lewat WhatsApp untuk mendapat harga spesial dari toko. Produk lain ada di{" "}
           <a href={TOKO.tokopedia}>Tokopedia</a> dan <a href={TOKO.shopee}>Shopee</a>.
         </p>
       </div>

@@ -8,6 +8,7 @@ import { kunciBarang, ubahJumlah } from "@/lib/keranjang";
 import { tutupDetail, useDetailAktif } from "@/lib/popup";
 import { cariProduk, rupiah } from "@/lib/produk";
 import { fotoVarian } from "@/lib/varian";
+import { TanyaWa } from "./HargaWa";
 import { useTambah } from "./TombolTambah";
 
 export default function DetailProduk() {
@@ -68,7 +69,8 @@ function Jendela({ id }: { id: string }) {
           <h2 id="judul-detail">{produk.nama}</h2>
           <button type="button" className="x" aria-label="Tutup" onClick={tutup}>×</button>
         </div>
-        <p className="hg">{produk.harga ? `Mulai ${rupiah(produk.harga)}` : "Tanya harga lewat WhatsApp"}</p>
+        <p className="hg">{produk.harga ? `Mulai ${rupiah(produk.harga)}` : "Tanya harga"}{produk.harga > 0 && <small>harga online</small>}</p>
+        <TanyaWa id={id} varian={terpilih.filter(Boolean).join(", ")} />
         <p>{detail.ringkas}</p>
         <dl>
           {detail.spek.map(([nama, isi]) => (

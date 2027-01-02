@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { GALERI_SANGGUL, fotoGaya, fotoPolos, type FotoGaleri } from "@/lib/galeri";
 import { bukaDetail } from "@/lib/popup";
 import { cariProduk, rupiah } from "@/lib/produk";
+import { LabelWa } from "./HargaWa";
 
 const TAMPIL = GALERI_SANGGUL.filter((foto) => !foto.hanyaDetail);
 
@@ -21,6 +22,7 @@ function Melayang({ foto }: { foto: FotoGaleri }) {
       </button>
       <h3>{produk.nama}</h3>
       <span>{produk.harga ? `Mulai ${rupiah(produk.harga)}` : "Tanya harga"}</span>
+      <LabelWa />
       <button type="button" className="ln" aria-pressed={gaya} onClick={() => setGaya(!gaya)}>
         {gaya ? "Lihat produknya" : "Lihat gayanya"}
       </button>
